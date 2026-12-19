@@ -1,5 +1,5 @@
 import ReactDOM from 'react-dom/client';
-import PostList from './components/PostList.tsx';
+import UserList from './components/UserList.tsx';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(<PostList />);
+ReactDOM.createRoot(document.getElementById('root')!).render(<UserList />);

@@ -42,3 +42,16 @@ function PostList() {
 }
 
 export default PostList;
+
+
+
+// UserList Component açalım
+// useFetch kullanarak yapalım
+// https://jsonplaceholder.typicode.com/users (endpoint)
+// User ile ilgili interface tanımlayalım 
+// user listesindeki tüm alanlar olsun
+// renderValue fonksiyonu ile user listesini render edelim 
+// < user: {user.name} > render as p
+// < phone: {user.phone} > render as p
+// < address: {user.address.street} - {user.address.city} > render as p
+// main ts dosyasında UserList componentini render edelim
