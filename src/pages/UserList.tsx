@@ -1,9 +1,9 @@
+import ErrorLabel from '../components/ui/ErrorLabel';
+import List from '../components/ui/List';
+import Loading from '../components/ui/Loading';
+import Row from '../components/ui/Row';
+import Typography from '../components/ui/Typography';
 import useFetch from '../hooks/useFetch';
-import ErrorLabel from './ui/ErrorLabel';
-import List from './ui/List';
-import Loading from './ui/Loading';
-import Row from './ui/Row';
-import Typography from './ui/Typography';
 
 interface User {
 	id: number;

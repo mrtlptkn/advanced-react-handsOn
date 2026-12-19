@@ -1,10 +1,10 @@
 import { createBrowserRouter } from 'react-router';
 import SiteLayout from '../components/layouts/SiteLayout';
-import PostList from '../components/PostList';
-import TodoList from '../components/TodoList';
-import UserList from '../components/UserList';
 import AdminLayout from '../components/layouts/AdminLayout';
 import Typography from '../components/ui/Typography';
+import UserList from '../pages/UserList';
+import TodoList from '../pages/TodoList';
+import PostList from '../pages/PostList';
 
 // browser tabanlı yönlendirme desteği için createBrowserRouter function kullandık
 // Browserda reload olmadan ilgili linklerin açılması için ve linklere bağlı componentlerin render alması için <Link> componenti ile uygulama için linklerimizi tanımlıyoruz
