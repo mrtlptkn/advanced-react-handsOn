@@ -1,0 +1,44 @@
+import useFetch from '../hooks/useFetch';
+import ErrorLabel from './ui/ErrorLabel';
+import List from './ui/List';
+import Loading from './ui/Loading';
+import Row from './ui/Row';
+import Typography from './ui/Typography';
+
+interface Post {
+	userId: number;
+	id: number;
+	title: string;
+	body: string;
+}
+
+function PostList() {
+	// asenkron veri çekme işlemleri için useFetch custom hook'unu kullanıyoruz. Bu hook, belirtilen endpoint'ten veri çekmek için fetch API'sini kullanır ve veri, hata ve yüklenme durumlarını yönetir.
+	const { data, loading, error } = useFetch<Post[]>('posts');
+
+	if (loading) {
+		return <Loading message="Loading posts..." />;
+	}
+
+	if (error) {
+		return <ErrorLabel message={error} />;
+	}
+
+	// render fonksiyonu ister.
+	const renderValue = (post: Post) => (
+		<Row style={{ borderBottom: '1px solid #ccc', padding: '10px 0' }}>
+			<Typography style={{ color: 'blue' }} variant="h3">
+				{post.title}
+			</Typography>
+			<Typography style={{ color: 'gray' }} variant="p">
+				{post.body}
+			</Typography>
+		</Row>
+	);
+
+	if (data) {
+		return <List items={data} renderItem={renderValue} />;
+	}
+}
+
+export default PostList;
