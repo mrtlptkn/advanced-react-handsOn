@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-type ListProps<T> = {
+export type ListProps<T> = {
 	items: T[];
 	style?: React.CSSProperties; // opsiyonel style propsu ile List componentine stil verebiliriz.
 	renderItem: (item: T, index: number) => React.ReactNode; // opsiyonel renderItem fonksiyonucomponentler ekleyebiliriz.

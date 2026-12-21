@@ -34,6 +34,9 @@ function SiteLayout() {
 				<Link style={{ padding: 5 }} to="/login-forms">
 					Login Forms
 				</Link>{' '}
+				<Link style={{ padding: 5 }} to="/hoc-demo">
+					HOC Demo
+				</Link>{' '}
 			</nav>
 			<main>
 				<Outlet />

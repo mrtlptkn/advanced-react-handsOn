@@ -14,6 +14,8 @@ const TodoList = lazy(() => import('../pages/TodoList'));
 
 const UserList = lazy(() => import('../pages/UserList'));
 
+const HocDemo = lazy(() => import('../pages/HocDemo'));
+
 // Ama admin sayfalara ana sayfadan gidilebilir.
 const AdminLayout = lazy(() => import('../components/layouts/AdminLayout'));
 
@@ -46,6 +48,10 @@ const routes = createBrowserRouter([
 			{
 				path: 'login-forms',
 				element: <LoginFormDemo />,
+			},
+			{
+				path: 'hoc-demo',
+				element: <HocDemo />,
 			},
 		],
 	},
