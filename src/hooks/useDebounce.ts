@@ -3,11 +3,13 @@
 // serverside aramalarda ise api ye gereksiz istek atıp, rate limit takılmayı engellemek
 // network üzerinde gereksiz bir trafik oluşmasını engellemek
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 function useDebounce<T>(value: T, delay: number) {
 	const [debounceValue, setDebounceValue] = useState<T>(value);
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const timerRef = useRef<any>(null);
 	// useEffect(() => {
 	// 	return () => {
 	// 		console.log('clean up');
@@ -17,7 +19,7 @@ function useDebounce<T>(value: T, delay: number) {
 	useEffect(() => {
 		// value geciklemeli set edeceğiz
 
-		const timer = setTimeout(() => {
+		timerRef.current = setTimeout(() => {
 			setDebounceValue(value);
 		}, delay);
 
@@ -26,7 +28,7 @@ function useDebounce<T>(value: T, delay: number) {
 		// c# daki using ve Idisposable yapısına benzer
 		return () => {
 			// cleanup function
-			clearTimeout(timer);
+			clearTimeout(timerRef.current);
 		};
 	}, [value, delay]);
 

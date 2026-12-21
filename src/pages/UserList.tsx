@@ -42,6 +42,8 @@ function UserList() {
 	// amaç UserList kaç kere render aldı bunu arka planda render'da kaybolmayan bir değişken ile tutmak ve state değiştirmeden bu değerin güncellendiğini göstermek
 	// useRef -> bir değerin yada bir elementin referansını alır.
 	// buda performans ve optimizasyon ile alaklaı bir hooktur.
+
+	// React'te useRef, en basit tanımıyla render'lar arasında değer saklamamızı sağlayan, fakat değeri değiştiğinde component'in yeniden render edilmesine neden olmayan bir Hook'tur.
 	const renderCount = useRef<number>(0);
 	renderCount.current += 1; // ...UserList rendered' kaç kez render aldıpını görücez
 	// let _renderCount = 0;

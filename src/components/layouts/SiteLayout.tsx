@@ -28,6 +28,9 @@ function SiteLayout() {
 				<Link style={{ padding: 5 }} to="/todos">
 					Todos
 				</Link>{' '}
+				<Link style={{ padding: 5 }} to="/useRefDemo">
+					Use Ref Demo
+				</Link>{' '}
 			</nav>
 			<main>
 				<Outlet />

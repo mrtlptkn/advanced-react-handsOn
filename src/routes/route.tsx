@@ -5,6 +5,7 @@ import Typography from '../components/ui/Typography';
 import UserList from '../pages/UserList';
 import TodoList from '../pages/TodoList';
 import PostList from '../pages/PostList';
+import Counter from '../components/ui/Counter';
 
 // browser tabanlı yönlendirme desteği için createBrowserRouter function kullandık
 // Browserda reload olmadan ilgili linklerin açılması için ve linklere bağlı componentlerin render alması için <Link> componenti ile uygulama için linklerimizi tanımlıyoruz
@@ -27,6 +28,10 @@ const routes = createBrowserRouter([
 			{
 				path: 'posts',
 				element: <PostList />,
+			},
+			{
+				path: 'useRefDemo',
+				element: <Counter />,
 			},
 		],
 	},
