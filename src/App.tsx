@@ -14,7 +14,7 @@ function App() {
 		console.log('useLayoutEffect called');
 		document.title = `Count: ${count}`;
 		document.body.style.backgroundColor = 'lightblue';
-	}, []); // [] boş dependecy ise sayfa ilk yüklendiğinde 1 kez çalışır.
+	}, [count]); // [] boş dependecy ise sayfa ilk yüklendiğinde 1 kez çalışır.
 
 	// state değişimini yakalamak istiyoruz
 	// updating anı

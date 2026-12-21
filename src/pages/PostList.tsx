@@ -1,9 +1,15 @@
-import ErrorLabel from '../components/ui/ErrorLabel';
-import List from '../components/ui/List';
+import { lazy, Suspense } from 'react';
+import type List from '../components/ui/List';
 import Loading from '../components/ui/Loading';
 import Row from '../components/ui/Row';
 import Typography from '../components/ui/Typography';
 import useFetch from '../hooks/useFetch';
+// component ağır veri çekme işlemi sonrasında yüklenen bir component ise ve loading gibi durumları göz ardı ettiyse bu tarz componentlerin UI doğru bir şekilde render edilebilmesi için <Suspense> component kullnılmalıdır.
+// Suspense verinin çözülüp sayfanın yüklemeye hazır olduğu ana göre render alınmasını sağlar.
+// lazy() generic <T> bilgisini kaybettiği için (items: unknown[]) olarak tiplenir; type-only import ile List'in generic tipini geri veriyoruz (derlemede silinir, bundle'a eklenmez).
+const ListComponent = lazy(
+	() => import('../components/ui/List'),
+) as unknown as typeof List;
 
 interface Post {
 	userId: number;
@@ -14,15 +20,15 @@ interface Post {
 
 function PostList() {
 	// asenkron veri çekme işlemleri için useFetch custom hook'unu kullanıyoruz. Bu hook, belirtilen endpoint'ten veri çekmek için fetch API'sini kullanır ve veri, hata ve yüklenme durumlarını yönetir.
-	const { data, loading, error } = useFetch<Post[]>('posts');
+	const { data } = useFetch<Post[]>('posts');
 
-	if (loading) {
-		return <Loading message="Loading posts..." />;
-	}
+	// if (loading) {
+	// 	return <Loading message="Loading posts..." />;
+	// }
 
-	if (error) {
-		return <ErrorLabel message={error} />;
-	}
+	// if (error) {
+	// 	return <ErrorLabel message={error} />;
+	// }
 
 	// render fonksiyonu ister.
 	const renderValue = (post: Post) => (
@@ -36,9 +42,23 @@ function PostList() {
 		</Row>
 	);
 
-	if (data) {
-		return <List items={data} renderItem={renderValue} />;
+	if (!data) {
+		return <Loading message="Loading posts..." />;
 	}
+
+	// <Loading message="Loading list component..." /> -> render edilme asenkron olarak yükleme anında ne göstereceğim kısmı
+	// Componenti component açıldıktan sonra yüklemek için Suspense sarmalamamız gerek.
+	// List componenti açılış için diğer alt componentlerin doma mount olmasını beklemez.
+	// List componenti doma sonradan mount olur.
+	// Dashbaord üzerinde chats gibi ağır raporlar varsa bunlar için düşünülebilir.
+	// Not: Test etmek için disable:Cache ve Slow 4G network ayarını açıp. List Chunk yüklendiğini gözlemeleyiniz.
+	// lazy ile List componente build işlemini ayrı bir chunk olarak oluştu.
+
+	return (
+		<Suspense fallback={<Loading message="Loading list component..." />}>
+			<ListComponent items={data} renderItem={renderValue} />
+		</Suspense>
+	);
 }
 
 export default PostList;
