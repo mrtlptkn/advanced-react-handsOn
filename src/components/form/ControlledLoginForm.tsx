@@ -10,7 +10,7 @@ const initialValues: LoginValues = { email: '', password: '' };
 // Her tuş vuruşunda onChange -> setValues -> component yeniden render edilir.
 // Bu sayede validasyonu her render'da anlık olarak hesaplayabiliriz.
 function ControlledLoginForm() {
-	const renderCount = useRenderCount();
+	const renderCount = useRenderCount(); // her renderda hooklar yeniden tetiklendiği için render sayısı hook içerisinde atar. 
 
 	const [values, setValues] = useState<LoginValues>(initialValues);
 	// Kullanıcı alana hiç dokunmadan "zorunludur" hatası görmesin diye blur olan alanları tutuyoruz.
@@ -22,8 +22,13 @@ function ControlledLoginForm() {
 	const errors = validateLogin(values);
 	const isValid = Object.keys(errors).length === 0;
 
+	console.log('errors', errors);
+
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { name, value } = e.target;
+
+		console.log('name', 'value', name, value);
+
 		setValues((prev) => ({ ...prev, [name]: value }));
 		setSubmittedEmail(null);
 	};
@@ -57,6 +62,10 @@ function ControlledLoginForm() {
 	return (
 		<div>
 			<RenderBadge count={renderCount} />
+
+			<p>
+				{values.email} - {values.password}
+			</p>
 
 			<form onSubmit={handleSubmit} noValidate style={formStyles.form}>
 				<div style={formStyles.field}>
