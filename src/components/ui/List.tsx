@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 type ListProps<T> = {
 	items: T[];
 	style?: React.CSSProperties; // opsiyonel style propsu ile List componentine stil verebiliriz.
@@ -9,6 +11,8 @@ type ListProps<T> = {
 // renderItem: <div key={index}>{item.title} - {item.body}</div>
 
 function List<T>({ items, renderItem, style }: ListProps<T>) {
+	console.log('...rending List');
+
 	return (
 		<ul style={{ listStyleType: 'none', padding: 20, ...style }}>
 			{items.map((item, index) => (
@@ -17,5 +21,13 @@ function List<T>({ items, renderItem, style }: ListProps<T>) {
 		</ul>
 	);
 }
+// renderValue function içerisinde generic ifade kullandığımız için List te cast etmezsek derleme hatası alıyorduk bunu kaldırmak için componenti as typeof List; cast ettik.
+export default memo(List) as typeof List;
 
-export default List;
+// useState
+// useEffect
+// useLayoutEffect
+// useMemo
+// useCallback
+// React.Memo
+// useRef
