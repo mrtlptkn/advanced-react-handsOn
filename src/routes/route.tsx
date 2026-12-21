@@ -2,6 +2,9 @@ import { createBrowserRouter } from 'react-router';
 import Typography from '../components/ui/Typography';
 import { lazy } from 'react';
 
+// Sayfa ilk açılışında yükleneceği için zaten code split edilmesine gerek yok.
+import SiteLayout from '../components/layouts/SiteLayout';
+
 const Counter = lazy(() => import('../components/ui/Counter')); // code-splitting yapmamızı sağlar ve sayfa geç yükleme arkadan yükleme yapar
 const LoginFormDemo = lazy(() => import('../pages/LoginFormDemo'));
 
@@ -11,8 +14,7 @@ const TodoList = lazy(() => import('../pages/TodoList'));
 
 const UserList = lazy(() => import('../pages/UserList'));
 
-const SiteLayout = lazy(() => import('../components/layouts/SiteLayout'));
-
+// Ama admin sayfalara ana sayfadan gidilebilir.
 const AdminLayout = lazy(() => import('../components/layouts/AdminLayout'));
 
 // browser tabanlı yönlendirme desteği için createBrowserRouter function kullandık

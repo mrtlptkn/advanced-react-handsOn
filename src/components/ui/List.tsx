@@ -13,6 +13,8 @@ type ListProps<T> = {
 function List<T>({ items, renderItem, style }: ListProps<T>) {
 	console.log('...rending List');
 
+	//throw new Error('Component Yükleme Hatası');
+
 	return (
 		<ul style={{ listStyleType: 'none', padding: 20, ...style }}>
 			{items.map((item, index) => (
