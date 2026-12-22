@@ -63,8 +63,7 @@ function withSearchableList(WrappedList: ListComponent) {
 			}
 
 			return listProps.items.filter((item) => {
-				console.log('item', item, searchBy(item).toLowerCase());
-				searchBy(item).toLowerCase().includes(term);
+				return searchBy(item).toLowerCase().includes(term);
 			});
 		}, [listProps.items, debouncedSearch, searchBy]); // bunlardan biri değişirse o zaman filtered items değişir. // bunlardan biri değişene kadar memoize edelim
 

@@ -17,6 +17,8 @@ interface User {
 
 // HOC çağrısı component dışında, modül seviyesinde yapılmalı.
 // Render içinde çağrılırsa her render'da yeni bir component tipi oluşur ve state (arama kutusu) sürekli sıfırlanır.
+
+// ana componentin renderından etkilenmemesi için componment dışından çağırılır. 
 const SearchableList = withSearchableList(List);
 
 // HOC demo: UserList sayfasındaki arama + List yapısının, HOC ile tek component olarak kullanımı.
